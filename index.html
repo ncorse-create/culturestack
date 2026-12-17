@@ -42,6 +42,7 @@
       <a href="#mural">Mural</a>
       <a href="#spin">Spin</a>
       <a href="#scores">Scores</a>
+      <a href="#lists">Lists</a>
       <a href="#social">Social</a>
       <a href="#pro">Pro</a>
       <a href="#faq">FAQ</a>
@@ -83,13 +84,13 @@
 
     <div class="hero__phones" aria-label="Culture Stack on iPhone">
       <figure class="phone phone--back phone--l" data-parallax="-0.08">
-        <img src="./assets/app/detail-album.webp" alt="An album detail page with Start Listening and Skip buttons" width="660" height="1434" loading="eager">
+        <img src="./assets/app/detail-album.webp" alt="An album detail page with its score, Edit Rating and Re-Queue" width="660" height="1434" loading="eager">
       </figure>
       <figure class="phone phone--front tilt" data-parallax="0.06">
         <img src="./assets/app/mural-music.webp" alt="The music queue with its drifting cover-art mural at the top" width="660" height="1434" fetchpriority="high">
       </figure>
       <figure class="phone phone--back phone--r" data-parallax="-0.12">
-        <img src="./assets/app/library2.webp" alt="The TV library as a poster grid" width="660" height="1434" loading="eager">
+        <img src="./assets/app/library2.webp" alt="The TV library with the shows in progress pinned at the top" width="660" height="1434" loading="eager">
       </figure>
     </div>
   </div>
@@ -162,8 +163,8 @@
 <section class="split" aria-labelledby="queue-title">
   <div class="wrap split__grid">
     <div class="split__media">
-      <figure class="phone tilt reveal" data-parallax="0.05"><img src="./assets/app/mural-tv2.webp" alt="The TV queue showing the next episode for each show in progress" width="660" height="1434" loading="lazy"></figure>
-      <figure class="phone phone--offset tilt reveal" data-delay="2" data-parallax="-0.06"><img src="./assets/app/library.webp" alt="The Library grid with filters for Queued, Watching, Watched and Parked" width="660" height="1434" loading="lazy"></figure>
+      <figure class="phone tilt reveal" data-parallax="0.05"><img src="./assets/app/mural-tv2.webp" alt="The TV queue with the shows in progress pinned above what's on deck" width="660" height="1434" loading="lazy"></figure>
+      <figure class="phone phone--offset tilt reveal" data-delay="2" data-parallax="-0.06"><img src="./assets/app/library.webp" alt="The film Library with a film in progress pinned at the top and filters for Queued, Watched and Parked" width="660" height="1434" loading="lazy"></figure>
     </div>
     <div class="split__copy">
       <p class="eyebrow reveal">Queue &amp; Library</p>
@@ -172,10 +173,11 @@
       <ul class="checks reveal">
         <li>Facets by year, decade, genre, scene, artist, platform, author, director or where you heard about it</li>
         <li>Drag your queue into a manual order, with the next pick marked <em>on deck</em></li>
+        <li>Whatever you've started, on any shelf, stays pinned at the top as <em>now playing</em></li>
         <li>TV knows your next episode and tracks every season</li>
         <li>Cover art, credits and metadata filled in automatically from public catalogues</li>
         <li>Where to listen, watch, play or read, right on the detail page</li>
-        <li>Lists for a year-end ten, a director's run, or the stack a friend handed you</li>
+        <li>Home Screen and Lock Screen widgets that open straight to what you're on</li>
       </ul>
     </div>
   </div>
@@ -223,7 +225,7 @@
     <div class="split__copy">
       <p class="eyebrow reveal">Scores out of ten</p>
       <h2 id="scores-title" class="reveal">Say what you thought, while you still remember.</h2>
-      <p class="lede reveal">Finish something, give it a score from 1 to 10, and write a line about it. Your ratings build a profile of your taste across every shelf, and match it with friends'.</p>
+      <p class="lede reveal">Finish something, give it a score from 1 to 10, and write a line about it. As you type the score, Culture Stack shows what else on that shelf you rated nearby, so every number is a comparison. Your ratings build a profile of your taste across every shelf, and match it with friends'.</p>
 
       <div class="score-card reveal" data-delay="1">
         <div class="score-card__top">
@@ -249,7 +251,30 @@
     </div>
     <div class="split__media">
       <figure class="phone tilt reveal" data-parallax="0.05"><img src="./assets/app/you2.webp" alt="The You tab showing highest-rated items on every shelf" width="660" height="1434" loading="lazy"></figure>
-      <figure class="phone phone--offset tilt reveal" data-delay="2" data-parallax="-0.05"><img src="./assets/app/detail-film.webp" alt="A film detail page with Start Watching and Skip" width="660" height="1434" loading="lazy"></figure>
+      <figure class="phone phone--offset tilt reveal" data-delay="2" data-parallax="-0.05"><img src="./assets/app/rate-compare.webp" alt="Rating a film: as the score is typed, the sheet shows other films rated nearby" width="660" height="1434" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LISTS ============ -->
+<section id="lists" class="split" aria-labelledby="lists-title">
+  <div class="wrap split__grid">
+    <div class="split__media">
+      <figure class="phone tilt reveal" data-parallax="0.05"><img src="./assets/app/list-detail.webp" alt="A ranked list counting down to number one, with scores and genres on every entry" width="660" height="1434" loading="lazy"></figure>
+      <figure class="phone phone--offset tilt reveal" data-delay="2" data-parallax="-0.06"><img src="./assets/app/lists.webp" alt="Lists across every shelf" width="660" height="1434" loading="lazy"></figure>
+    </div>
+    <div class="split__copy">
+      <p class="eyebrow reveal">Lists</p>
+      <h2 id="lists-title" class="reveal">A year-end ten. A director's run. A whole essay.</h2>
+      <p class="lede reveal">Build a list from any shelf, write as much or as little as you like, and send it to a friend as a link.</p>
+      <ul class="checks reveal">
+        <li>Ranked lists count down, so number one is the last thing you see, never a spoiler</li>
+        <li>An introduction up top and a note under any entry, as long as you want, written like an article</li>
+        <li>Every entry carries its score and genres; open a friend's list and your own score sits beside theirs</li>
+        <li>Tap an entry in a friend's list to read their review of it</li>
+        <li>Add items straight from the list, or on Mac drag them onto a list in the sidebar</li>
+        <li>Share any list as a link that opens in Culture Stack or the browser</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -261,7 +286,7 @@
       <p class="eyebrow">Social</p>
       <h2 id="social-title">A feed for people whose taste you trust.</h2>
       <p class="lede">No algorithm. No strangers. No engagement bait. Follow a handful of people, see what they're into right now,
-        and read what they actually wrote. It's opt-in, and your circle stays small on purpose.</p>
+        and read what they actually wrote. One Feed for your circle and your own posts, and a Discover tab when you want more. It's opt-in, and your circle stays small on purpose.</p>
     </div>
 
     <div class="bento">
@@ -315,7 +340,7 @@
           <div><span class="count" data-to="11">0</span><small>episodes</small></div>
           <div><span class="count" data-to="8.5" data-dec="1">0</span><small>avg score</small></div>
         </div>
-        <p class="muted small">A weekly recap of what you finished, with a Monday notification that opens the card. (Pro)</p>
+        <p class="muted small">A weekly recap of what you finished, with a Monday notification that opens the card, and a Year in Review with your top-rated release on every shelf. (Pro)</p>
       </article>
     </div>
     <p class="fineprint center">Feed, poll, circle and sharing cards above are illustrations of real app features; the names are examples.</p>
@@ -336,11 +361,11 @@
       <h2 id="details-title">Every item gets the page it deserves.</h2>
     </div>
     <div class="shots" id="shots">
-      <figure class="shot reveal"><div class="phone phone--sm tilt"><img src="./assets/app/detail-book.webp" alt="Book detail for Star Wars: Lost Stars" width="660" height="1434" loading="lazy"></div><figcaption><b style="color:var(--books)">Books</b> Start Reading, series, pages and ISBN</figcaption></figure>
-      <figure class="shot reveal" data-delay="1"><div class="phone phone--sm tilt"><img src="./assets/app/detail-game.webp" alt="Game detail for Zone of the Enders: The 2nd Runner Mars" width="660" height="1434" loading="lazy"></div><figcaption><b style="color:var(--games)">Games</b> Platforms, publisher, series and where to play</figcaption></figure>
-      <figure class="shot reveal" data-delay="2"><div class="phone phone--sm tilt"><img src="./assets/app/detail-tv2.webp" alt="TV detail for One Piece" width="660" height="1434" loading="lazy"></div><figcaption><b style="color:var(--tv)">TV</b> Mark watched, back to queue, or skip</figcaption></figure>
+      <figure class="shot reveal"><div class="phone phone--sm tilt"><img src="./assets/app/detail-book.webp" alt="Book detail for Station Eleven" width="660" height="1434" loading="lazy"></div><figcaption><b style="color:var(--books)">Books</b> Start Reading, series, pages and ISBN</figcaption></figure>
+      <figure class="shot reveal" data-delay="1"><div class="phone phone--sm tilt"><img src="./assets/app/detail-game.webp" alt="Game detail for Stardew Valley" width="660" height="1434" loading="lazy"></div><figcaption><b style="color:var(--games)">Games</b> Platforms, publisher, series and where to play</figcaption></figure>
+      <figure class="shot reveal" data-delay="2"><div class="phone phone--sm tilt"><img src="./assets/app/detail-tv2.webp" alt="TV detail for Severance" width="660" height="1434" loading="lazy"></div><figcaption><b style="color:var(--tv)">TV</b> Mark watched, back to queue, or skip</figcaption></figure>
       <figure class="shot reveal" data-delay="3"><div class="phone phone--sm tilt"><img src="./assets/app/tv-episodes.webp" alt="Episode checklist for a long-running show" width="660" height="1434" loading="lazy"></div><figcaption><b style="color:var(--tv)">Episodes</b> Every season, every episode, ticked off</figcaption></figure>
-      <figure class="shot reveal" data-delay="4"><div class="phone phone--sm tilt"><img src="./assets/app/spin.webp" alt="The Spin tab: stack filters, then spin" width="660" height="1434" loading="lazy"></div><figcaption><b style="color:var(--accent)">Spin</b> Stack filters, then spin</figcaption></figure>
+      <figure class="shot reveal" data-delay="4"><div class="phone phone--sm tilt"><img src="./assets/app/spin.webp" alt="The music Spin: a record dropped on the platter" width="660" height="1434" loading="lazy"></div><figcaption><b style="color:var(--accent)">Spin</b> Drop the needle, start listening</figcaption></figure>
     </div>
   </div>
 </section>
@@ -370,9 +395,9 @@
       <p class="lede">One SwiftUI app, built for each screen. Not a web page in a wrapper.</p>
     </div>
     <div class="devices">
-      <div class="device reveal"><div class="dev dev--phone"><img src="./assets/app/mural-film.webp" alt="" loading="lazy"></div><h3>iPhone</h3><p>One-handed queue, spin and score, with the mural up top.</p></div>
+      <div class="device reveal"><div class="dev dev--phone"><img src="./assets/app/mural-film.webp" alt="" loading="lazy"></div><h3>iPhone</h3><p>One-handed queue, spin and score, with the mural up top and widgets on your Home and Lock Screen.</p></div>
       <div class="device reveal" data-delay="1"><div class="dev dev--pad"><img src="./assets/app/band-tv.webp" alt="" loading="lazy"></div><h3>iPad</h3><p>Two-pane detail and spin for wide windows, and adaptive grids.</p></div>
-      <div class="device reveal" data-delay="2"><div class="dev dev--mac"><img src="./assets/app/band-games.webp" alt="" loading="lazy"><span class="dev__stand"></span></div><h3>Mac</h3><p>A real Mac sidebar, a Lists row and full keyboard navigation.</p></div>
+      <div class="device reveal" data-delay="2"><div class="dev dev--mac"><img src="./assets/app/band-games.webp" alt="" loading="lazy"><span class="dev__stand"></span></div><h3>Mac</h3><p>A real Mac sidebar with your lists, drag-and-drop into any list, type a letter to jump, and full keyboard navigation.</p></div>
     </div>
     <p class="fineprint center">Everything syncs between your devices through iCloud. iPad and Mac frames show mural artwork, not full app screens.</p>
   </div>
