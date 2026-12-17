@@ -322,3 +322,10 @@ section{position:relative;padding:clamp(80px,11vw,140px) 0}
 .spin-card img{object-fit:cover;height:100%}
 
 @media (max-width:1100px) and (min-width:901px){.card--circle,.card--share,.card--recap{grid-column:span 3}.card--recap{grid-column:span 6}}
+
+/* Official "Download on the App Store" badge (Apple artwork, unaltered; only scaled). */
+.appstore-badge{display:inline-block;line-height:0;border-radius:10px;transition:transform .25s var(--ease),box-shadow .25s}
+.appstore-badge img{display:block;height:56px;width:auto}
+.appstore-badge:hover{transform:translateY(-2px);box-shadow:0 14px 40px -12px rgba(255,255,255,.3)}
+.appstore-badge--lg{margin-top:34px}
+.appstore-badge--lg img{height:62px}
