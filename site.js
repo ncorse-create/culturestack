@@ -1,5 +1,5 @@
 (() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -20,199 +20,335 @@
   const onScroll = () => nav.classList.toggle('is-scrolled', scrollY > 12);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  /* ---------- counters ---------- */
-  const countUp = el => {
-    if (el.dataset.done) return; el.dataset.done = 1;
-    const to = parseFloat(el.dataset.to), dec = +(el.dataset.dec || 0);
-    const fmt = v => dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US');
-    if (reduce) { el.textContent = fmt(to); return; }
-    const t0 = performance.now(), dur = 1400 + Math.min(to, 2000) * 0.2;
-    const step = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4); el.textContent = fmt(to * e); if (p < 1) requestAnimationFrame(step); };
+  const download = $('.download');
+  document.addEventListener('click', event => {
+    if (!download.contains(event.target) || event.target.closest('a')) download.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && download.open) {
+      download.open = false;
+      $('summary', download).focus();
+    }
+  });
+  download.addEventListener('focusout', event => {
+    if (event.relatedTarget && !download.contains(event.relatedTarget)) download.open = false;
+  });
+
+  /* The capture name is independent of the selected preview theme. */
+  const root = document.documentElement;
+  const screenshots = $$('img[data-shot]');
+  const descriptions = new Map(screenshots.map(img => [img.dataset.shot, img.alt]));
+  const themeButtons = $$('.theme-switch [data-theme]');
+  const shotPath = img => `${A}app/${root.dataset.appTheme}/${img.dataset.shot}.webp`;
+  const muralShot = $('#muralShot');
+  const muralPhone = muralShot.closest('.phone');
+
+  async function showShot(img) {
+    const path = shotPath(img);
+    if (path === img.getAttribute('src')) return;
+
+    // Hold the previous image until the replacement is decoded. A later
+    // theme or shelf selection takes precedence over any pending request.
+    const next = new Image();
+    next.src = path;
+    try { await next.decode(); } catch { return; }
+    if (path !== shotPath(img) || path === img.getAttribute('src')) return;
+
+    const screen = img.parentElement;
+    const previous = img.currentSrc;
+    img.getAnimations().forEach(animation => animation.cancel());
+    screen.style.removeProperty('background-image');
+    img.src = path;
+    img.alt = descriptions.get(img.dataset.shot);
+
+    // Keep the lower corners clear of album titles in the Music examples.
+    // When the hardware changes, never fade an iPhone island into a punch hole.
+    if (img === muralShot) {
+      const android = ['queue-music', 'library-music'].includes(img.dataset.shot);
+      if (muralPhone.classList.contains('phone--android') !== android) {
+        muralPhone.classList.toggle('phone--android', android);
+        muralPhone.classList.toggle('phone--iphone', !android);
+        if (!reducedMotion.matches) muralPhone.animate({ opacity: [0.4, 1] }, { duration: 260 });
+        return;
+      }
+    }
+    if (reducedMotion.matches || !previous) return;
+    screen.style.backgroundImage = `url("${previous}")`;
+    const fade = img.animate({ opacity: [0, 1] }, { duration: 300, easing: 'ease-in-out' });
+    fade.onfinish = () => screen.style.removeProperty('background-image');
+  }
+
+  function selectTheme(theme) {
+    if (root.dataset.appTheme === theme) return;
+    root.dataset.appTheme = theme;
+    themeButtons.forEach(button => button.setAttribute('aria-pressed', button.dataset.theme === theme));
+    screenshots.forEach(showShot);
+  }
+  themeButtons.forEach(button => button.addEventListener('click', () => selectTheme(button.dataset.theme)));
+
+  /* Run each entrance once. Counts start with the final value in the HTML. */
+  function countUp(el) {
+    const value = el.textContent;
+    const decimals = value.includes('.') ? 1 : 0;
+    const start = performance.now();
+    const step = time => {
+      const progress = Math.min(1, (time - start) / 900);
+      el.textContent = (Number(value) * (1 - (1 - progress) ** 4)).toFixed(decimals);
+      if (progress < 1) requestAnimationFrame(step);
+    };
     requestAnimationFrame(step);
-  };
-
-  /* ---------- reveal ---------- */
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    const el = e.target; el.classList.add('is-in'); io.unobserve(el);
-    $$('.count', el).forEach(countUp); if (el.classList.contains('count')) countUp(el);
-    setTimeout(() => el.classList.add('done'), 1300);
-  }), { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
-  $$('.reveal, .card, .count').forEach(el => io.observe(el));
-
-  /* ---------- drifting rows (mural + hero + cta) ---------- */
-  const rows = new Set();
-  const visible = new WeakMap();
-  const vio = new IntersectionObserver(es => es.forEach(e => visible.set(e.target, e.isIntersecting)), { rootMargin: '100px' });
-  function buildRow(el, name, h) {
-    el.innerHTML = ''; el.style.setProperty('--h', h + 'px');
-    const strip = document.createElement('div'); strip.className = 'mrow__strip'; el.appendChild(strip);
-    const img = new Image(); img.alt = ''; img.decoding = 'async'; img.src = `${A}app/${name}.webp`;
-    const rec = { el, strip, w: 0, x: 0, dir: +(el.dataset.dir || 1), speed: +(el.dataset.speed || 60) / 4 };
-    const fill = () => {
-      rec.w = img.naturalWidth * (h / img.naturalHeight);
-      const n = Math.ceil((innerWidth * 1.4) / rec.w) + 2;
-      strip.innerHTML = ''; for (let i = 0; i < n; i++) { const c = img.cloneNode(); c.style.height = h + 'px'; c.width = Math.round(rec.w); c.height = h; strip.appendChild(c); }
-      rec.x = rec.dir > 0 ? -rec.w : 0; rec.ready = true;
-    };
-    img.complete && img.naturalWidth ? fill() : img.addEventListener('load', fill, { once: true });
-    rows.add(rec); vio.observe(el); return rec;
   }
-  $$('.hero__mural .mrow, .cta-mural .mrow').forEach(el => buildRow(el, el.dataset.row, innerWidth < 700 ? 110 : 150));
 
-  let last = performance.now();
-  const tick = t => {
-    const dt = Math.min(64, t - last) / 1000; last = t;
-    rows.forEach(r => {
-      if (!r.ready || !r.el.isConnected) { if (!r.el.isConnected) rows.delete(r); return; }
-      if (!visible.get(r.el)) return;
-      r.x += r.dir * r.speed * dt;
-      if (r.x > 0) r.x -= r.w; if (r.x < -r.w) r.x += r.w;
-      r.strip.style.transform = `translate3d(${r.x.toFixed(2)}px,0,0)`;
-    });
-    marquees.forEach(m => {
-      if (!m.w || !visible.get(m.el)) return;
-      m.x += m.dir * 22 * dt; if (m.x > 0) m.x -= m.w; if (m.x < -m.w) m.x += m.w;
-      m.el.style.transform = `translate3d(${m.x.toFixed(2)}px,0,0)`;
-    });
-    requestAnimationFrame(tick);
-  };
+  const entrance = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      entrance.unobserve(target);
+      target.classList.add('is-in');
+      if (!reducedMotion.matches) $$('.count', target).forEach(countUp);
+    }
+  }, { rootMargin: '60px' });
+  $$('.reveal').forEach(el => entrance.observe(el));
 
-  /* ---------- mural wall + shelf tabs ---------- */
-  const WALL = {
-    music: ['row-music-0', 'row-music-1', 'row-music-2'],
-    games: ['row-games-0', 'row-games-1', 'row-games-2'],
-    books: ['row-books-0', 'row-books-1'],
-    film: ['row-film-0', 'row-film-1'],
-    tv: ['row-tv-0', 'row-tv2-0', 'row-tv-1']
-  };
-  const SHOT = { music: 'mural-music', games: 'mural-games', books: 'mural-books', film: 'mural-film', tv: 'mural-tv' };
-  const ALT = { music: 'Music', games: 'Games', books: 'Books', film: 'Film', tv: 'TV' };
-  const wall = $('#muralWall'), shot = $('#muralShot'), msec = $('#mural');
-  function setWall(shelf, animate) {
-    const draw = () => {
-      wall.innerHTML = '';
-      const list = WALL[shelf]; const total = innerWidth < 700 ? 300 : 420;
-      const h = Math.round((total - (list.length - 1) * 5) / list.length);
-      list.forEach((name, i) => { const d = document.createElement('div'); d.className = 'mrow'; d.dataset.dir = i % 2 ? -1 : 1; d.dataset.speed = 70; wall.appendChild(d); buildRow(d, name, h); });
-      shot.src = `${A}app/${SHOT[shelf]}.webp`;
-      shot.alt = `The ${ALT[shelf]} queue in Culture Stack, opening on a mural of its cover art`;
-      msec.style.setProperty('--c', `var(--${shelf})`);
-      wall.classList.remove('is-swapping');
-    };
-    if (animate && !reduce) { wall.classList.add('is-swapping'); setTimeout(draw, 320); } else draw();
+  /* Shared artwork for the angled deck, the page edges and the marquee. */
+  function cover(id) {
+    const img = new Image();
+    img.alt = '';
+    img.decoding = 'async';
+    img.fetchPriority = 'low';
+    img.src = src(id);
+    return img;
   }
+
+  function buildMural(container, shelves, columns = 10) {
+    const plane = document.createElement('div');
+    plane.className = 'art-plane';
+    shelves.forEach((shelf, rowIndex) => {
+      const row = document.createElement('div');
+      row.className = 'art-row';
+      const covers = C[shelf];
+      const posters = !['games', 'music'].includes(shelf);
+      if (posters) row.classList.add('art-row--posters');
+      const count = posters ? Math.ceil(columns * 1.5) : columns;
+      for (let i = 0; i < count; i++) {
+        const [id] = covers[(i + rowIndex * 3) % covers.length];
+        row.append(cover(id));
+      }
+      plane.append(row);
+    });
+    container.replaceChildren(plane);
+  }
+  buildMural($('.hero__mural'), ['film', 'music', 'tv', 'games', 'books']);
+  buildMural($('.cta-mural'), ['books', 'tv', 'music', 'film']);
+  buildMural($('.dev--pad'), Array(4).fill('tv'), 5);
+  buildMural($('.dev--mac'), Array(4).fill('games'), 5);
+
+  /* The wall always uses its own shelf. Games and Books have no dedicated
+     capture, so name the example screen beside the preview. */
+  const shelves = {
+    music: {
+      shot: 'mural-music', title: 'Your albums, in motion.',
+      text: 'See the records you’ve saved and press play on the one you’ve put on deck.'
+    },
+    games: {
+      shot: 'library-music', title: 'What will you play next?',
+      text: 'Browse the box art for the games in your backlog, from your latest find to that one you still haven’t started.',
+      preview: 'Music library'
+    },
+    books: {
+      shot: 'queue-music', title: 'A glimpse of your reading pile.',
+      text: 'Flip through the covers on your shelf and put the book you want to open next on deck.',
+      preview: 'Music queue'
+    },
+    film: {
+      shot: 'mural-film', title: 'Your own cinema marquee.',
+      text: 'Put a film on deck and let the posters from the rest of your watchlist drift behind it.'
+    },
+    tv: {
+      shot: 'mural-tv', title: 'Right where you left off.',
+      text: 'Find the shows you’ve started just below the mural, with the next season and episode ready for you.'
+    }
+  };
+  const wall = $('#muralWall');
+  const mural = $('#mural');
   const mtabs = $$('.mural-tabs [role=tab]');
-  const selectShelf = (shelf, animate = true) => { mtabs.forEach(b => b.setAttribute('aria-selected', b.dataset.shelf === shelf)); setWall(shelf, animate); };
-  mtabs.forEach(b => b.addEventListener('click', () => selectShelf(b.dataset.shelf)));
-  tabKeys(mtabs);
-  $$('.shelf[data-cat]').forEach(a => a.addEventListener('click', () => selectShelf(a.dataset.cat, false)));
-  setWall('music', false);
-  // preload other mural shots
-  addEventListener('load', () => Object.values(SHOT).forEach(n => { const i = new Image(); i.src = `${A}app/${n}.webp`; }));
+  const motionButton = $('.mural-motion');
+  motionButton.addEventListener('click', () => {
+    const paused = wall.classList.toggle('is-paused');
+    motionButton.title = paused ? 'Resume mural' : 'Pause mural';
+    motionButton.setAttribute('aria-label', motionButton.title);
+  });
 
-  function tabKeys(tabs) {
-    tabs.forEach((b, i) => b.addEventListener('keydown', e => {
-      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
-      const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); n.click();
+  function selectShelf(shelf) {
+    if (wall.dataset.shelf === shelf) return;
+    const { shot, title, text, preview } = shelves[shelf];
+    const active = mtabs.find(tab => tab.dataset.shelf === shelf);
+    selectTab(mtabs, active);
+    mural.style.setProperty('--c', `var(--${shelf})`);
+    $('#mural-panel').setAttribute('aria-labelledby', active.id);
+    $('#muralShelf').textContent = active.textContent;
+    $('#muralHeading').textContent = title;
+    $('#muralDescription').textContent = text;
+    $('#muralPreview').textContent = preview ? `Phone preview · ${preview}` : '';
+    muralShot.dataset.shot = shot;
+    showShot(muralShot);
+    buildMural(wall, Array(5).fill(shelf));
+    if (wall.dataset.shelf && !reducedMotion.matches) wall.animate({ opacity: [0.25, 1] }, { duration: 440 });
+    wall.dataset.shelf = shelf;
+  }
+  mtabs.forEach(tab => tab.addEventListener('click', () => selectShelf(tab.dataset.shelf)));
+  arrowKeys(mtabs);
+  $$('.shelf[data-cat]').forEach(link => link.addEventListener('click', () => selectShelf(link.dataset.cat)));
+  selectShelf('music');
+
+  function selectTab(tabs, active) {
+    tabs.forEach(tab => {
+      tab.setAttribute('aria-selected', tab === active);
+      tab.tabIndex = tab === active ? 0 : -1;
+    });
+  }
+
+  function arrowKeys(options, vertical = false) {
+    options.forEach((option, index) => option.addEventListener('keydown', event => {
+      const keys = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: options.length - 1 };
+      if (vertical) Object.assign(keys, { ArrowUp: index - 1, ArrowDown: index + 1 });
+      if (!Object.hasOwn(keys, event.key)) return;
+      event.preventDefault();
+      const next = options[(keys[event.key] + options.length) % options.length];
+      next.focus();
+      next.click();
     }));
   }
 
-  /* ---------- marquee ---------- */
-  const marquees = [];
-  const all = Object.values(C).flat().map(c => c[0]);
-  [['#mq1', 1, all.filter((_, i) => i % 2 === 0)], ['#mq2', -1, all.filter((_, i) => i % 2)]].forEach(([sel, dir, ids]) => {
-    const el = $(sel); if (!el) return;
-    const make = () => ids.forEach(id => { const i = new Image(); i.src = src(id); i.alt = ''; i.loading = 'lazy'; i.decoding = 'async'; el.appendChild(i); });
-    make(); make();
-    const m = { el, dir, x: 0, w: 0 };
-    const measure = () => { m.w = el.scrollWidth / 2; if (dir > 0) m.x = -m.w; };
-    addEventListener('load', measure); addEventListener('resize', measure);
-    marquees.push(m); vio.observe(el);
+  const all = Object.values(C).flat();
+  $$('.marquee__track').forEach((track, index) => {
+    const items = all.filter((_, i) => i % 2 === index);
+    [...items, ...items].forEach(([id]) => track.append(cover(id)));
   });
+
+  // Let the compositor drift the rows only while their section is on screen.
+  const visibility = new IntersectionObserver(entries => {
+    entries.forEach(({ target, isIntersecting }) => target.classList.toggle('is-moving', isIntersecting));
+  });
+  $$('.mural-wall, .hero__mural, .cta-mural, .marquee').forEach(el => visibility.observe(el));
 
   /* ---------- spin ---------- */
   const STYLE = { music: 'Record platter', games: 'Arcade carousel', books: 'Flipped stack', film: 'Film gate', tv: 'Channel surf' };
   const VERB = { music: 'album', games: 'game', books: 'book', film: 'film', tv: 'show' };
   const win = $('#spinWindow'), track = $('#spinTrack'), pickEl = $('#spinPick'), styleEl = $('#spinStyle'), btn = $('#spinBtn'), ssec = $('#spin');
-  let shelf = 'music', pos = 0, spinning = false, cards = [];
-  function buildSpin() {
-    track.innerHTML = ''; cards = [];
-    const list = C[shelf];
-    for (let r = 0; r < 8; r++) list.forEach(([id, title]) => {
-      const d = document.createElement('div'); d.className = 'spin-card'; d.dataset.title = title || '';
-      const i = new Image(); i.src = src(id); i.alt = title || ''; i.decoding = 'async'; d.appendChild(i);
-      track.appendChild(d); cards.push(d);
-    });
-    win.dataset.shelf = shelf; ssec.style.setProperty('--c', `var(--${shelf})`);
-    styleEl.textContent = STYLE[shelf];
-    pickEl.textContent = `Tap spin to pick tonight's ${VERB[shelf]}`;
-    pos = centerOn(Math.floor(list.length * 1.5));
-    track.style.transform = `translate3d(${pos}px,-50%,0)`;
+  const stabs = $$('.spin-tabs [role=tab]');
+  let shelf = 'music';
+  let selected = 0;
+  let spinning = false;
+
+  function centerOn(index) {
+    const card = track.children[index];
+    return (win.clientWidth - card.offsetWidth) / 2 - card.offsetLeft;
   }
-  const step = () => { const a = cards[0].getBoundingClientRect(), b = cards[1].getBoundingClientRect(); return b.left - a.left; };
-  const centerOn = idx => { const s = step(), cw = cards[0].offsetWidth; return win.clientWidth / 2 - (idx * s + cw / 2); };
+
+  function alignSpin() {
+    track.style.transform = `translate3d(${centerOn(selected)}px,-50%,0)`;
+  }
+
+  function buildSpin() {
+    const list = C[shelf];
+    track.replaceChildren();
+    // One complete copy on either side keeps the edges populated.
+    for (let i = 0; i < list.length * 3; i++) {
+      const card = document.createElement('div');
+      card.className = 'spin-card';
+      card.append(cover(list[i % list.length][0]));
+      track.append(card);
+    }
+    win.dataset.shelf = shelf;
+    win.setAttribute('aria-labelledby', `spin-${shelf}`);
+    ssec.style.setProperty('--c', `var(--${shelf})`);
+    styleEl.textContent = STYLE[shelf];
+    pickEl.textContent = `Tap spin to pick tonight’s ${VERB[shelf]}`;
+    selected = list.length + Math.floor(list.length / 2);
+    alignSpin();
+  }
+
   function spin() {
-    if (spinning) return; spinning = true; btn.disabled = true;
-    cards.forEach(c => c.classList.remove('is-pick'));
-    const list = C[shelf], titled = list.map((c, i) => c[1] ? i : -1).filter(i => i >= 0);
-    const target = list.length * 5 + titled[Math.floor(Math.random() * titled.length)];
-    const from = pos, to = centerOn(target);
+    if (spinning) return;
+    const list = C[shelf];
+    const choices = list.filter(([, title]) => title);
+    const pick = choices[Math.floor(Math.random() * choices.length)];
+    const target = list.length + list.indexOf(pick);
+    track.children[selected].classList.remove('is-pick');
+
     const finish = () => {
-      pos = to; spinning = false; btn.disabled = false; win.classList.remove('is-spinning');
-      const c = cards[target]; c.classList.add('is-pick');
-      if (shelf === 'tv' && !reduce) { win.classList.remove('is-static'); void win.offsetWidth; win.classList.add('is-static'); }
-      pickEl.textContent = `Tonight: ${c.dataset.title}`; pickEl.classList.remove('pop'); void pickEl.offsetWidth; pickEl.classList.add('pop');
-      // reset quietly to the same card in an earlier copy so the next spin has room
-      setTimeout(() => { if (spinning) return; const back = target - list.length * 3; cards[target].classList.remove('is-pick'); cards[back].classList.add('is-pick'); pos = centerOn(back); track.style.transform = `translate3d(${pos}px,-50%,0)`; }, 1600);
+      selected = target;
+      alignSpin();
+      spinning = false;
+      btn.disabled = false;
+      win.classList.remove('is-spinning');
+      track.children[selected].classList.add('is-pick');
+      pickEl.textContent = `Tonight’s pick · ${pick[1]}`;
+      if (!reducedMotion.matches) {
+        pickEl.classList.remove('pop');
+        win.classList.remove('is-static');
+        void pickEl.offsetWidth;
+        pickEl.classList.add('pop');
+        if (shelf === 'tv') win.classList.add('is-static');
+      }
     };
-    if (reduce) { track.style.transform = `translate3d(${to}px,-50%,0)`; finish(); return; }
+    if (reducedMotion.matches) { finish(); return; }
+
+    spinning = true;
+    btn.disabled = true;
     win.classList.add('is-spinning');
-    const dur = 3200, t0 = performance.now();
-    const ease = p => 1 - Math.pow(1 - p, 4);
-    const frame = t => {
-      const p = Math.min(1, (t - t0) / dur), x = from + (to - from) * ease(p);
-      track.style.transform = `translate3d(${x}px,-50%,0) rotateY(${((1 - p) * (to - from) / 900) * (shelf === 'games' ? 6 : 0)}deg)`;
-      p < 1 ? requestAnimationFrame(frame) : finish();
+    const start = performance.now();
+    const from = centerOn(selected);
+    const loopStart = centerOn(list.length);
+    const loopWidth = centerOn(0) - loopStart;
+    const distance = loopWidth * 3 + from - centerOn(target);
+    const frame = time => {
+      const progress = Math.min(1, (time - start) / 3200);
+      if (progress === 1) { finish(); return; }
+      const travel = distance * (1 - (1 - progress) ** 4);
+      const x = loopStart - ((loopStart - from + travel) % loopWidth);
+      track.style.transform = `translate3d(${x}px,-50%,0)`;
+      requestAnimationFrame(frame);
     };
     requestAnimationFrame(frame);
   }
-  const stabs = $$('.spin-tabs [role=tab]');
-  stabs.forEach(b => b.addEventListener('click', () => { if (spinning) return; stabs.forEach(x => x.setAttribute('aria-selected', x === b)); shelf = b.dataset.spin; buildSpin(); }));
-  tabKeys(stabs);
+  stabs.forEach(tab => tab.addEventListener('click', () => {
+    if (spinning || tab.dataset.spin === shelf) return;
+    selectTab(stabs, tab);
+    shelf = tab.dataset.spin;
+    buildSpin();
+  }));
+  arrowKeys(stabs);
   btn.addEventListener('click', spin);
   buildSpin();
-  addEventListener('resize', () => { if (!spinning) buildSpin(); });
+  addEventListener('resize', () => { if (!spinning) alignSpin(); });
 
   /* ---------- score picker ---------- */
-  const sv = $('#scoreValue'), badge = $('.score-badge');
-  $$('.score-picker button').forEach((b, i, arr) => b.addEventListener('click', () => {
-    arr.forEach(x => x.setAttribute('aria-checked', x === b)); sv.dataset.done = 1; sv.textContent = i + 1;
-    badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump');
-  }));
+  const score = $('#scoreValue');
+  const badge = $('.score-badge');
+  const ratings = $$('.score-picker button');
+  ratings.forEach(button => {
+    button.tabIndex = button.getAttribute('aria-checked') === 'true' ? 0 : -1;
+    button.addEventListener('click', () => {
+      ratings.forEach(option => {
+        option.setAttribute('aria-checked', option === button);
+        option.tabIndex = option === button ? 0 : -1;
+      });
+      score.textContent = button.textContent;
+      badge.classList.remove('bump');
+      void badge.offsetWidth;
+      badge.classList.add('bump');
+    });
+  });
+  arrowKeys(ratings, true);
 
   /* ---------- tilt ---------- */
-  if (fine && !reduce) $$('.tilt').forEach(el => {
+  if (fine) $$('.tilt').forEach(el => {
     el.addEventListener('pointermove', e => {
+      if (reducedMotion.matches) return;
       const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
       el.style.setProperty('--ry', (x * 10).toFixed(2) + 'deg'); el.style.setProperty('--rx', (-y * 8).toFixed(2) + 'deg');
     });
     el.addEventListener('pointerleave', () => { el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); });
   });
-
-  /* ---------- parallax ---------- */
-  const px = $$('[data-parallax]');
-  if (!reduce && px.length) {
-    let queued = false;
-    const run = () => {
-      queued = false; const vh = innerHeight;
-      px.forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) return; const c = r.top + r.height / 2 - vh / 2; el.style.translate = `0 ${(c * parseFloat(el.dataset.parallax)).toFixed(1)}px`; });
-    };
-    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, { passive: true }); run();
-  }
-
-  if (!reduce) requestAnimationFrame(tick);
-  else { // still frames
-    rows.forEach(r => r.strip && (r.strip.style.transform = 'translate3d(0,0,0)'));
-  }
 })();

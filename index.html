@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-app-theme="dark">
 <head>
 <meta charset="utf-8">
 <title>Culture Stack · One queue for everything you mean to get to</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Culture Stack keeps the albums, games, books, films and shows you mean to get to in one place, with a drifting mural of your own cover art, a spin for when you can't decide, scores out of ten and a small, quiet feed of friends. For iPhone, iPad and Mac.">
-<meta name="theme-color" content="#14181C">
+<meta name="description" content="Keep music, games, books, films and TV in one queue. Spin for your next pick and rate what you finish. Culture Stack is free on iPhone, iPad, Mac and Android.">
+<meta name="theme-color" content="#101012">
 <meta property="og:title" content="Culture Stack · Everything you mean to get to">
-<meta property="og:description" content="Music, games, books, film and TV in one queue. Mural, Spin, scores out of ten and a feed of friends whose taste you trust.">
+<meta property="og:description" content="Music, games, books, film and TV in one queue. Free on iPhone, iPad, Mac and Android.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ncorse-create.github.io/culturestack/">
 <meta property="og:image" content="https://ncorse-create.github.io/culturestack/assets/og.png">
@@ -15,14 +15,11 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Culture Stack">
-<meta name="twitter:description" content="One queue for the music, games, books, films and shows you mean to get to.">
+<meta name="twitter:description" content="One queue for the music, games, books, films and shows you mean to get to. For iPhone, iPad, Mac and Android.">
 <meta name="twitter:image" content="https://ncorse-create.github.io/culturestack/assets/og.png">
 <meta name="apple-itunes-app" content="app-id=6764145502">
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./site.css">
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">
@@ -31,6 +28,15 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="moon" viewBox="0 0 24 24">
+    <path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+  </symbol>
+  <symbol id="sun" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/>
+  </symbol>
+</svg>
 
 <header class="nav" id="top">
   <div class="wrap nav__row">
@@ -47,7 +53,23 @@
       <a href="#pro">Pro</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn--sm btn--accent" href="https://apps.apple.com/app/id6764145502">Download</a>
+    <div class="theme-switch" role="group" aria-label="App preview theme">
+      <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark"><svg aria-hidden="true"><use href="#moon"/></svg><span>Dark</span></button>
+      <button type="button" data-theme="light" aria-pressed="false" aria-label="Light"><svg aria-hidden="true"><use href="#sun"/></svg><span>Light</span></button>
+    </div>
+    <details class="download">
+      <summary class="btn btn--sm btn--accent">Download
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="download__stores">
+        <a class="appstore-badge" href="https://apps.apple.com/app/id6764145502" aria-label="Download Culture Stack on the App Store">
+          <img src="./assets/app-store-badge.svg" alt="Download on the App Store" height="44">
+        </a>
+        <a class="appstore-badge" href="https://play.google.com/store/apps/details?id=com.noahcorse.culturestack" aria-label="Get Culture Stack on Google Play">
+          <img src="./assets/google-play-badge.svg" alt="Get it on Google Play" height="44">
+        </a>
+      </div>
+    </details>
   </div>
 </header>
 
@@ -55,45 +77,52 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero__mural" aria-hidden="true">
-    <div class="mrow" data-row="row-film-0" data-dir="-1" data-speed="70"></div>
-    <div class="mrow" data-row="row-music-1" data-dir="1" data-speed="80"></div>
-    <div class="mrow" data-row="row-tv2-0" data-dir="-1" data-speed="75"></div>
-    <div class="mrow" data-row="row-games-0" data-dir="1" data-speed="85"></div>
-  </div>
+  <div class="hero__mural" aria-hidden="true"></div>
   <div class="hero__veil" aria-hidden="true"></div>
 
   <div class="wrap hero__grid">
     <div class="hero__copy">
-      <p class="pill reveal"><span class="dot"></span> Now on the App Store &amp; Google Play · iOS, Mac &amp; Android</p>
-      <h1 id="hero-title" class="reveal" data-delay="1">Everything you<br>mean to get&nbsp;to.</h1>
-      <p class="lede reveal" data-delay="2">The album a friend swore by. The game still in its shrinkwrap. The novel three people have recommended.
-        Culture Stack keeps music, games, books, film and TV in one beautiful queue, then helps you pick what's next.</p>
-      <div class="cta-row reveal" data-delay="3">
+      <p class="eyebrow hero__platforms">Free on iPhone, iPad, Mac &amp; Android</p>
+      <h1 id="hero-title">Everything you<br><em>mean to get&nbsp;to.</em></h1>
+      <p class="lede">One queue for your music, games, books, films and TV. Save recommendations, score what you finish and spin when you can’t decide.</p>
+      <div class="cta-row">
         <a class="appstore-badge" href="https://apps.apple.com/app/id6764145502" aria-label="Download Culture Stack on the App Store">
-      <img src="./assets/app-store-badge.svg" alt="Download on the App Store" height="56">
-    </a>
+          <img src="./assets/app-store-badge.svg" alt="Download on the App Store" height="56">
+        </a>
         <a class="appstore-badge" href="https://play.google.com/store/apps/details?id=com.noahcorse.culturestack" aria-label="Get Culture Stack on Google Play">
-      <img src="./assets/google-play-badge.svg" alt="Get it on Google Play" height="56">
-    </a>
-        <a class="btn btn--ghost" href="#mural">See what's new</a>
+          <img src="./assets/google-play-badge.svg" alt="Get it on Google Play" height="56">
+        </a>
       </div>
-      <ul class="hero__facts reveal" data-delay="4">
-        <li><strong>5</strong> shelves</li>
-        <li><strong>1–10</strong> scores</li>
-        <li><strong>0</strong> trackers</li>
-      </ul>
+      <div class="hero__theme">
+        <span id="preview-label">App preview</span>
+        <div class="theme-switch" role="group" aria-labelledby="preview-label">
+          <button type="button" data-theme="dark" aria-pressed="true"><svg aria-hidden="true"><use href="#moon"/></svg>Dark</button>
+          <button type="button" data-theme="light" aria-pressed="false"><svg aria-hidden="true"><use href="#sun"/></svg>Light</button>
+        </div>
+      </div>
     </div>
 
-    <div class="hero__phones" aria-label="Culture Stack on iPhone">
-      <figure class="phone phone--back phone--l" data-parallax="-0.08">
-        <img src="./assets/app/detail-album.webp" alt="An album detail page with its score, Edit Rating and Re-Queue" width="660" height="1434" loading="eager">
+    <div class="hero__phones" role="group" aria-label="Culture Stack on iPhone and Android">
+      <figure class="phone phone--iphone phone--l">
+        <div class="phone__frame">
+          <div class="phone__screen">
+            <img data-shot="library-film" src="./assets/app/dark/library-film.webp" alt="Film library with posters and scores for Paris, Texas, Mulholland Dr. and Portrait of a Lady on Fire" width="660" height="1434">
+          </div>
+        </div>
       </figure>
-      <figure class="phone phone--front tilt" data-parallax="0.06">
-        <img src="./assets/app/mural-music.webp" alt="The music queue with its drifting cover-art mural at the top" width="660" height="1434" fetchpriority="high">
+      <figure class="phone phone--iphone phone--front">
+        <div class="phone__frame">
+          <div class="phone__screen">
+            <img data-shot="mural-music" src="./assets/app/dark/mural-music.webp" alt="Music queue with the tilted album mural, In a Silent Way on deck and the bottom tab bar" width="660" height="1434" fetchpriority="high">
+          </div>
+        </div>
       </figure>
-      <figure class="phone phone--back phone--r" data-parallax="-0.12">
-        <img src="./assets/app/library2.webp" alt="The TV library with the shows in progress pinned at the top" width="660" height="1434" loading="eager">
+      <figure class="phone phone--android phone--r">
+        <div class="phone__frame">
+          <div class="phone__screen">
+            <img data-shot="library-tv" src="./assets/app/dark/library-tv.webp" alt="TV library with Now watching pinned above scores for The Leftovers and Fleabag" width="660" height="1434">
+          </div>
+        </div>
       </figure>
     </div>
   </div>
@@ -130,34 +159,47 @@
 <!-- ============ MURAL ============ -->
 <section id="mural" class="mural-sec" aria-labelledby="mural-title">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow"><span class="new">New</span> The Mural</p>
+    <div class="sec-head sec-head--center reveal">
+      <p class="eyebrow">The Mural</p>
       <h2 id="mural-title">Your queue, hung on the wall.</h2>
-      <p class="lede">Every queue now opens on a slowly drifting wall of its own cover art. Equal panels laid like brickwork, each row
-        offset by half a panel and gliding calmly in the opposite direction to the one above. It's your backlog,
-        made from the things in it, and it changes with every shelf.</p>
+      <p class="lede">The covers on each shelf drift across your Studio Deck. Your next pick sits in front, ready when you are.</p>
     </div>
   </div>
 
-  <div class="mural-stage reveal" data-delay="1">
+  <div class="mural-stage">
     <div class="mural-tabs" role="tablist" aria-label="Choose a shelf">
-      <button role="tab" aria-selected="true" data-shelf="music" style="--c:var(--music)">Music</button>
-      <button role="tab" aria-selected="false" data-shelf="games" style="--c:var(--games)">Games</button>
-      <button role="tab" aria-selected="false" data-shelf="books" style="--c:var(--books)">Books</button>
-      <button role="tab" aria-selected="false" data-shelf="film" style="--c:var(--film)">Film</button>
-      <button role="tab" aria-selected="false" data-shelf="tv" style="--c:var(--tv)">TV</button>
+      <button role="tab" id="shelf-music" aria-controls="mural-panel" aria-selected="true" tabindex="0" data-shelf="music" style="--c:var(--music)">Music</button>
+      <button role="tab" id="shelf-games" aria-controls="mural-panel" aria-selected="false" tabindex="-1" data-shelf="games" style="--c:var(--games)">Games</button>
+      <button role="tab" id="shelf-books" aria-controls="mural-panel" aria-selected="false" tabindex="-1" data-shelf="books" style="--c:var(--books)">Books</button>
+      <button role="tab" id="shelf-film" aria-controls="mural-panel" aria-selected="false" tabindex="-1" data-shelf="film" style="--c:var(--film)">Film</button>
+      <button role="tab" id="shelf-tv" aria-controls="mural-panel" aria-selected="false" tabindex="-1" data-shelf="tv" style="--c:var(--tv)">TV</button>
     </div>
-    <div class="mural-wall" id="muralWall" aria-hidden="true"></div>
-    <div class="wrap mural-detail">
-      <figure class="phone phone--mural tilt">
-        <img id="muralShot" src="./assets/app/mural-music.webp" alt="The Music queue in Culture Stack, opening on a mural of album covers" width="660" height="1434" loading="lazy">
+    <div class="wrap mural-detail" id="mural-panel" role="tabpanel" tabindex="0" aria-labelledby="shelf-music">
+      <div class="mural-wall" id="muralWall" aria-hidden="true"></div>
+      <button type="button" class="mural-motion" aria-controls="muralWall" aria-label="Pause mural" title="Pause mural">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path class="pause-icon" d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+          <path class="play-icon" d="m7 4 13 8-13 8z"/>
+        </svg>
+      </button>
+      <figure class="phone phone--iphone phone--mural">
+        <div class="phone__frame">
+          <div class="phone__screen">
+            <img id="muralShot" data-shot="mural-music" src="./assets/app/dark/mural-music.webp" alt="Music queue with the tilted album mural, In a Silent Way on deck and the bottom tab bar" width="660" height="1434" fetchpriority="low">
+          </div>
+        </div>
       </figure>
-      <ul class="mural-points">
-        <li class="reveal"><h3>Made of your shelf</h3><p>Album squares for music and games, posters for film, TV and books. The wall is built from whatever you queued, nothing stock.</p></li>
-        <li class="reveal" data-delay="1"><h3>Calm by design</h3><p>A slow, clock-driven drift, softened at the edges. It pauses when you leave the screen and holds perfectly still with Reduce Motion or Low Power Mode on.</p></li>
-        <li class="reveal" data-delay="2"><h3>Ready on launch</h3><p>Covers for every shelf are prefetched to disk after launch, so switching from Music to TV never shows an empty wall.</p></li>
-        <li class="reveal" data-delay="3"><h3>Then the queue</h3><p>Scroll and the mural gives way to your queue: what's on deck, the next episode, the order you set by hand.</p></li>
-      </ul>
+      <div class="mural-copy">
+        <p class="mural-shelf" id="muralShelf">Music</p>
+        <h3 id="muralHeading">Your albums, in motion.</h3>
+        <p id="muralDescription">See the records you’ve saved and press play on the one you’ve put on deck.</p>
+        <ul class="mural-points">
+          <li>Built from the cover art in your queue</li>
+          <li>Pause the drift or use Reduce Motion</li>
+          <li>Scroll down to see what’s up next</li>
+        </ul>
+        <p id="muralPreview" class="fineprint"></p>
+      </div>
     </div>
   </div>
 </section>
@@ -166,8 +208,20 @@
 <section class="split" aria-labelledby="queue-title">
   <div class="wrap split__grid">
     <div class="split__media">
-      <figure class="phone tilt reveal" data-parallax="0.05"><img src="./assets/app/mural-tv2.webp" alt="The TV queue with the shows in progress pinned above what's on deck" width="660" height="1434" loading="lazy"></figure>
-      <figure class="phone phone--offset tilt reveal" data-delay="2" data-parallax="-0.06"><img src="./assets/app/library.webp" alt="The film Library with a film in progress pinned at the top and filters for Queued, Watched and Parked" width="660" height="1434" loading="lazy"></figure>
+      <figure class="phone phone--iphone reveal">
+        <div class="phone__frame">
+          <div class="phone__screen">
+            <img data-shot="mural-tv" src="./assets/app/dark/mural-tv.webp" alt="TV mural and Now watching with the next episodes of Better Call Saul, Severance and Halt and Catch Fire" width="660" height="1434" fetchpriority="low">
+          </div>
+        </div>
+      </figure>
+      <figure class="phone phone--android phone--offset reveal" data-delay="1">
+        <div class="phone__frame">
+          <div class="phone__screen">
+            <img data-shot="library-film" src="./assets/app/dark/library-film.webp" alt="Film library with posters and scores for Paris, Texas, Mulholland Dr. and Portrait of a Lady on Fire" width="660" height="1434" fetchpriority="low">
+          </div>
+        </div>
+      </figure>
     </div>
     <div class="split__copy">
       <p class="eyebrow reveal">Queue &amp; Library</p>
@@ -198,15 +252,15 @@
 
     <div class="spin-demo reveal" data-delay="1">
       <div class="spin-tabs" role="tablist" aria-label="Spin a shelf">
-        <button role="tab" aria-selected="true" data-spin="music" style="--c:var(--music)">Music</button>
-        <button role="tab" aria-selected="false" data-spin="games" style="--c:var(--games)">Games</button>
-        <button role="tab" aria-selected="false" data-spin="books" style="--c:var(--books)">Books</button>
-        <button role="tab" aria-selected="false" data-spin="film" style="--c:var(--film)">Film</button>
-        <button role="tab" aria-selected="false" data-spin="tv" style="--c:var(--tv)">TV</button>
+        <button role="tab" id="spin-music" aria-controls="spinWindow" aria-selected="true" tabindex="0" data-spin="music" style="--c:var(--music)">Music</button>
+        <button role="tab" id="spin-games" aria-controls="spinWindow" aria-selected="false" tabindex="-1" data-spin="games" style="--c:var(--games)">Games</button>
+        <button role="tab" id="spin-books" aria-controls="spinWindow" aria-selected="false" tabindex="-1" data-spin="books" style="--c:var(--books)">Books</button>
+        <button role="tab" id="spin-film" aria-controls="spinWindow" aria-selected="false" tabindex="-1" data-spin="film" style="--c:var(--film)">Film</button>
+        <button role="tab" id="spin-tv" aria-controls="spinWindow" aria-selected="false" tabindex="-1" data-spin="tv" style="--c:var(--tv)">TV</button>
       </div>
-      <div class="spin-window" id="spinWindow">
+      <div class="spin-window" id="spinWindow" role="tabpanel" tabindex="0" aria-labelledby="spin-music">
         <div class="spin-record" aria-hidden="true"></div>
-        <div class="spin-track" id="spinTrack"></div>
+        <div class="spin-track" id="spinTrack" aria-hidden="true"></div>
         <div class="spin-static" aria-hidden="true"></div>
       </div>
       <div class="spin-result" aria-live="polite">
@@ -232,12 +286,12 @@
 
       <div class="score-card reveal" data-delay="1">
         <div class="score-card__top">
-          <img src="./assets/covers/c38.webp" alt="" width="60" height="90" loading="lazy">
+          <img src="./assets/covers/c38.webp" alt="" width="60" height="90" fetchpriority="low">
           <div>
             <p class="score-card__title">Fleabag</p>
             <p class="score-card__meta">TV · Season 2 · Watched</p>
           </div>
-          <div class="score-badge" aria-live="polite"><span id="scoreValue" class="count" data-to="9">0</span><small>/10</small></div>
+          <div class="score-badge" aria-live="polite"><span id="scoreValue">9</span><small>/10</small></div>
         </div>
         <div class="score-picker" role="radiogroup" aria-label="Your score">
           <button role="radio" aria-checked="false">1</button><button role="radio" aria-checked="false">2</button><button role="radio" aria-checked="false">3</button><button role="radio" aria-checked="false">4</button><button role="radio" aria-checked="false">5</button><button role="radio" aria-checked="false">6</button><button role="radio" aria-checked="false">7</button><button role="radio" aria-checked="false">8</button><button role="radio" aria-checked="true">9</button><button role="radio" aria-checked="false">10</button>
@@ -246,15 +300,27 @@
       </div>
 
       <div class="stats reveal" data-delay="2">
-        <div><span class="count" data-to="6314">0</span><small>items logged</small></div>
-        <div><span class="count" data-to="5733">0</span><small>in the queue</small></div>
-        <div><span class="count" data-to="7.0" data-dec="1">0</span><small>average score</small></div>
+        <div><span class="count">8</span><small>albums heard</small></div>
+        <div><span class="count">4</span><small>in the queue</small></div>
+        <div><span class="count">9.0</span><small>average score</small></div>
       </div>
-      <p class="fineprint reveal">Numbers from a real test library on Culture Stack's You tab.</p>
+      <p class="fineprint reveal">Listening stats from the You tab shown here.</p>
     </div>
     <div class="split__media">
-      <figure class="phone tilt reveal" data-parallax="0.05"><img src="./assets/app/you2.webp" alt="The You tab showing highest-rated items on every shelf" width="660" height="1434" loading="lazy"></figure>
-      <figure class="phone phone--offset tilt reveal" data-delay="2" data-parallax="-0.05"><img src="./assets/app/rate-compare.webp" alt="Rating a film: as the score is typed, the sheet shows other films rated nearby" width="660" height="1434" loading="lazy"></figure>
+      <figure class="phone phone--iphone reveal">
+        <div class="phone__frame">
+          <div class="phone__screen">
+            <img data-shot="library-music" src="./assets/app/dark/library-music.webp" alt="Music library with album covers and scores including 9.6 for Loveless and 10 for Donuts" width="660" height="1434" fetchpriority="low">
+          </div>
+        </div>
+      </figure>
+      <figure class="phone phone--android phone--offset reveal" data-delay="1">
+        <div class="phone__frame">
+          <div class="phone__screen">
+            <img data-shot="you" src="./assets/app/dark/you.webp" alt="You tab with listening stats, recent album scores and queued albums by decade" width="660" height="1434" fetchpriority="low">
+          </div>
+        </div>
+      </figure>
     </div>
   </div>
 </section>
@@ -263,13 +329,25 @@
 <section id="lists" class="split" aria-labelledby="lists-title">
   <div class="wrap split__grid">
     <div class="split__media">
-      <figure class="phone tilt reveal" data-parallax="0.05"><img src="./assets/app/list-detail.webp" alt="A ranked list counting down to number one, with scores and genres on every entry" width="660" height="1434" loading="lazy"></figure>
-      <figure class="phone phone--offset tilt reveal" data-delay="2" data-parallax="-0.06"><img src="./assets/app/lists.webp" alt="Lists across every shelf" width="660" height="1434" loading="lazy"></figure>
+      <figure class="phone phone--iphone reveal">
+        <div class="phone__frame">
+          <div class="phone__screen">
+            <img data-shot="library-tv" src="./assets/app/dark/library-tv.webp" alt="TV library with Now watching pinned above scores for The Leftovers and Fleabag" width="660" height="1434" fetchpriority="low">
+          </div>
+        </div>
+      </figure>
+      <figure class="phone phone--android phone--offset reveal" data-delay="1">
+        <div class="phone__frame">
+          <div class="phone__screen">
+            <img data-shot="feed" src="./assets/app/dark/feed.webp" alt="Social Feed with friends listening to Loveless and In a Silent Way, and a review of Loveless" width="660" height="1434" fetchpriority="low">
+          </div>
+        </div>
+      </figure>
     </div>
     <div class="split__copy">
       <p class="eyebrow reveal">Lists</p>
       <h2 id="lists-title" class="reveal">A year-end ten. A director's run. A whole essay.</h2>
-      <p class="lede reveal">Build a list from any shelf, write as much or as little as you like, and send it to a friend as a link.</p>
+      <p class="lede reveal">Start with a shelf in your library. Pick your favorites, add notes and share your list in the feed or send a friend a link.</p>
       <ul class="checks reveal">
         <li>Ranked lists count down, so number one is the last thing you see, never a spoiler</li>
         <li>An introduction up top and a note under any entry, as long as you want, written like an article</li>
@@ -296,9 +374,9 @@
       <article class="card card--feed reveal tilt">
         <header class="card__head"><span class="tag">Feed</span><h3>What friends finished</h3></header>
         <ul class="feed">
-          <li><span class="av" style="--h:24">JR</span><div><p><b>Jordan</b> scored <b>Ironman</b></p><p class="muted">Ghostface Killah · 2h</p><p class="quote">Still the best Wu solo record. Fight me.</p></div><span class="mini-score">9</span><img src="./assets/covers/c04.webp" alt="" width="54" height="54" loading="lazy"></li>
-          <li><span class="av" style="--h:280">MK</span><div><p><b>Mina</b> started playing <b>Dirt 5</b></p><p class="muted">PlayStation 5 · 5h</p></div><span class="mini-score mini-score--live">Now</span><img src="./assets/covers/c18.webp" alt="" width="54" height="54" loading="lazy"></li>
-          <li><span class="av" style="--h:150">AS</span><div><p><b>Aisha</b> finished <b>The Grace of Kings</b></p><p class="muted">Ken Liu · Yesterday</p><p class="quote">Slow first act, then it does not let go.</p></div><span class="mini-score">8</span><img class="tall" src="./assets/covers/c45.webp" alt="" width="40" height="60" loading="lazy"></li>
+          <li><span class="av" style="--h:24">JR</span><div><p><b>Jordan</b> scored <b>Ironman</b></p><p class="muted">Ghostface Killah · 2h</p><p class="quote">Still the best Wu solo record. Fight me.</p></div><span class="mini-score">9</span><img src="./assets/covers/c04.webp" alt="" width="54" height="54" fetchpriority="low"></li>
+          <li><span class="av" style="--h:280">MK</span><div><p><b>Mina</b> started playing <b>Dirt 5</b></p><p class="muted">PlayStation 5 · 5h</p></div><span class="mini-score mini-score--live">Now</span><img src="./assets/covers/c18.webp" alt="" width="54" height="54" fetchpriority="low"></li>
+          <li><span class="av" style="--h:150">AS</span><div><p><b>Aisha</b> finished <b>The Grace of Kings</b></p><p class="muted">Ken Liu · Yesterday</p><p class="quote">Slow first act, then it does not let go.</p></div><span class="mini-score">8</span><img class="tall" src="./assets/covers/c45.webp" alt="" width="40" height="60" fetchpriority="low"></li>
         </ul>
       </article>
 
@@ -316,7 +394,7 @@
       <article class="card card--circle reveal tilt" data-delay="2">
         <header class="card__head"><span class="tag" style="--c:var(--books)">Circles</span><h3>Read along, privately</h3></header>
         <div class="circle-row">
-          <img class="tall" src="./assets/covers/c47.webp" alt="" width="64" height="96" loading="lazy">
+          <img class="tall" src="./assets/covers/c47.webp" alt="" width="64" height="96" fetchpriority="low">
           <div class="circle-prog">
             <p><b>Sunday Book Club</b> · The Sword of Kaigen</p>
             <div class="prog"><span style="--w:72%"></span><em>Sam · 72%</em></div>
@@ -330,18 +408,18 @@
       <article class="card card--share reveal tilt" data-delay="1">
         <header class="card__head"><span class="tag" style="--c:var(--tv)">Library sharing</span><h3>Browse a friend's shelves</h3></header>
         <div class="share-covers">
-          <img src="./assets/covers/c24.webp" alt="" loading="lazy"><img src="./assets/covers/c34.webp" alt="" loading="lazy"><img src="./assets/covers/c39.webp" alt="" loading="lazy"><img src="./assets/covers/c31.webp" alt="" loading="lazy">
+          <img src="./assets/covers/c24.webp" alt="" fetchpriority="low"><img src="./assets/covers/c34.webp" alt="" fetchpriority="low"><img src="./assets/covers/c39.webp" alt="" fetchpriority="low"><img src="./assets/covers/c31.webp" alt="" fetchpriority="low">
         </div>
-        <div class="match"><span class="match__ring" style="--m:86"><b class="count" data-to="86">0</b>%</span><p><b>Taste match</b> with Rae, across her full library.</p></div>
+        <div class="match"><span class="match__ring" style="--m:86"><b class="count">86</b>%</span><p><b>Taste match</b> with Rae, across her full library.</p></div>
         <p class="muted small">Opt in to a public library and friends can browse every shelf, with reviews on each release page.</p>
       </article>
 
       <article class="card card--recap reveal tilt" data-delay="2">
         <header class="card__head"><span class="tag" style="--c:var(--film)">Recap</span><h3>Your Sunday wrap-up</h3></header>
         <div class="recap">
-          <div><span class="count" data-to="4">0</span><small>finished</small></div>
-          <div><span class="count" data-to="11">0</span><small>episodes</small></div>
-          <div><span class="count" data-to="8.5" data-dec="1">0</span><small>avg score</small></div>
+          <div><span class="count">4</span><small>finished</small></div>
+          <div><span class="count">11</span><small>episodes</small></div>
+          <div><span class="count">8.5</span><small>avg score</small></div>
         </div>
         <p class="muted small">A weekly recap of what you finished, with a Monday notification that opens the card, and a Year in Review with your top-rated release on every shelf. (Pro)</p>
       </article>
@@ -352,23 +430,68 @@
 
 <!-- ============ MARQUEE ============ -->
 <section class="marquee-sec" aria-label="Cover art from real Culture Stack libraries">
-  <div class="marquee" data-dir="1"><div class="marquee__track" id="mq1"></div></div>
-  <div class="marquee" data-dir="-1"><div class="marquee__track" id="mq2"></div></div>
+  <div class="marquee"><div class="marquee__track"></div></div>
+  <div class="marquee"><div class="marquee__track"></div></div>
 </section>
 
-<!-- ============ DETAILS ============ -->
+<!-- ============ APP GALLERY ============ -->
 <section class="details-sec" aria-labelledby="details-title">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="eyebrow">Detail pages</p>
-      <h2 id="details-title">Every item gets the page it deserves.</h2>
+      <p class="eyebrow">Inside Culture Stack</p>
+      <h2 id="details-title">From your first pick to your last review.</h2>
     </div>
-    <div class="shots" id="shots">
-      <figure class="shot reveal"><div class="phone phone--sm tilt"><img src="./assets/app/detail-book.webp" alt="Book detail for Station Eleven" width="660" height="1434" loading="lazy"></div><figcaption><b style="color:var(--books)">Books</b> Start Reading, series, pages and ISBN</figcaption></figure>
-      <figure class="shot reveal" data-delay="1"><div class="phone phone--sm tilt"><img src="./assets/app/detail-game.webp" alt="Game detail for Stardew Valley" width="660" height="1434" loading="lazy"></div><figcaption><b style="color:var(--games)">Games</b> Platforms, publisher, series and where to play</figcaption></figure>
-      <figure class="shot reveal" data-delay="2"><div class="phone phone--sm tilt"><img src="./assets/app/detail-tv2.webp" alt="TV detail for Severance" width="660" height="1434" loading="lazy"></div><figcaption><b style="color:var(--tv)">TV</b> Mark watched, back to queue, or skip</figcaption></figure>
-      <figure class="shot reveal" data-delay="3"><div class="phone phone--sm tilt"><img src="./assets/app/tv-episodes.webp" alt="Episode checklist for a long-running show" width="660" height="1434" loading="lazy"></div><figcaption><b style="color:var(--tv)">Episodes</b> Every season, every episode, ticked off</figcaption></figure>
-      <figure class="shot reveal" data-delay="4"><div class="phone phone--sm tilt"><img src="./assets/app/spin.webp" alt="The music Spin: a record dropped on the platter" width="660" height="1434" loading="lazy"></div><figcaption><b style="color:var(--accent)">Spin</b> Drop the needle, start listening</figcaption></figure>
+    <div class="shots">
+      <figure class="shot reveal">
+        <div class="phone phone--iphone">
+          <div class="phone__frame">
+            <div class="phone__screen">
+              <img data-shot="library-film" src="./assets/app/dark/library-film.webp" alt="Film library with posters and scores for Paris, Texas, Mulholland Dr. and Portrait of a Lady on Fire" width="660" height="1434" fetchpriority="low">
+            </div>
+          </div>
+        </div>
+        <figcaption><b style="color:var(--film)">Film library</b> Find your highest-rated films.</figcaption>
+      </figure>
+      <figure class="shot reveal" data-delay="1">
+        <div class="phone phone--android">
+          <div class="phone__frame">
+            <div class="phone__screen">
+              <img data-shot="mural-tv" src="./assets/app/dark/mural-tv.webp" alt="TV mural and Now watching with the next episodes of Better Call Saul, Severance and Halt and Catch Fire" width="660" height="1434" fetchpriority="low">
+            </div>
+          </div>
+        </div>
+        <figcaption><b style="color:var(--tv)">TV now watching</b> Pick up at the next episode.</figcaption>
+      </figure>
+      <figure class="shot reveal" data-delay="2">
+        <div class="phone phone--iphone">
+          <div class="phone__frame">
+            <div class="phone__screen">
+              <img data-shot="spin" src="./assets/app/dark/spin.webp" alt="Spin turntable with four albums in the pool and filters for year and release date" width="660" height="1434" fetchpriority="low">
+            </div>
+          </div>
+        </div>
+        <figcaption><b style="color:var(--music)">Spin turntable</b> Narrow the pool before you spin.</figcaption>
+      </figure>
+      <figure class="shot reveal" data-delay="3">
+        <div class="phone phone--iphone">
+          <div class="phone__frame">
+            <div class="phone__screen">
+              <img data-shot="feed" src="./assets/app/dark/feed.webp" alt="Social Feed with friends listening to Loveless and In a Silent Way, and a review of Loveless" width="660" height="1434" fetchpriority="low">
+            </div>
+          </div>
+        </div>
+        <figcaption><b style="color:var(--games)">Social feed</b> See what friends are playing.</figcaption>
+      </figure>
+      <figure class="shot reveal" data-delay="4">
+        <div class="phone phone--android">
+          <div class="phone__frame">
+            <div class="phone__screen">
+              <img data-shot="you" src="./assets/app/dark/you.webp" alt="You tab with listening stats, recent album scores and queued albums by decade" width="660" height="1434" fetchpriority="low">
+            </div>
+          </div>
+        </div>
+        <figcaption><b style="color:var(--books)">Your stats</b> Revisit your recent scores.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -381,7 +504,7 @@
       <h2 id="privacy-title">Your library is yours.</h2>
     </div>
     <div class="principles">
-      <div class="principle reveal"><span class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><h3>In your iCloud</h3><p>Synced through Apple's private CloudKit database under your own Apple Account. There's no server of ours holding your collection.</p></div>
+      <div class="principle reveal"><span class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><h3>In your iCloud</h3><p>On Apple devices your library syncs through your own iCloud account. There's no server of ours holding your collection.</p></div>
       <div class="principle reveal" data-delay="1"><span class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.6 5.6l12.8 12.8" stroke="currentColor" stroke-width="2"/></svg></span><h3>No trackers</h3><p>Not a single analytics or advertising SDK ships in the app. Nothing you do here feeds an ad profile anywhere.</p></div>
       <div class="principle reveal" data-delay="2"><span class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.6.8 2.6 2.6 3 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Social is opt-in</h3><p>Nothing is published until you sign in and choose to share. No account is needed to use the app.</p></div>
       <div class="principle reveal" data-delay="3"><span class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Export anytime</h3><p>Take your whole library with you whenever you want. It's your data, in a file you can open.</p></div>
@@ -393,16 +516,44 @@
 <section class="devices-sec" aria-labelledby="devices-title">
   <div class="wrap">
     <div class="sec-head sec-head--center reveal">
-      <p class="eyebrow">iPhone · iPad · Mac</p>
-      <h2 id="devices-title">Native everywhere you are.</h2>
-      <p class="lede">One SwiftUI app, built for each screen. Not a web page in a wrapper.</p>
+      <p class="eyebrow">iPhone · Android · iPad · Mac</p>
+      <h2 id="devices-title">A shelf for every screen.</h2>
     </div>
     <div class="devices">
-      <div class="device reveal"><div class="dev dev--phone"><img src="./assets/app/mural-film.webp" alt="" loading="lazy"></div><h3>iPhone</h3><p>One-handed queue, spin and score, with the mural up top and widgets on your Home and Lock Screen.</p></div>
-      <div class="device reveal" data-delay="1"><div class="dev dev--pad"><img src="./assets/app/band-tv.webp" alt="" loading="lazy"></div><h3>iPad</h3><p>Two-pane detail and spin for wide windows, and adaptive grids.</p></div>
-      <div class="device reveal" data-delay="2"><div class="dev dev--mac"><img src="./assets/app/band-games.webp" alt="" loading="lazy"><span class="dev__stand"></span></div><h3>Mac</h3><p>A real Mac sidebar with your lists, drag-and-drop into any list, type a letter to jump, and full keyboard navigation.</p></div>
+      <div class="device reveal">
+        <div class="phone phone--iphone">
+          <div class="phone__frame">
+            <div class="phone__screen">
+              <img data-shot="mural-film" src="./assets/app/dark/mural-film.webp" alt="Film queue with Chungking Express on deck and The Thing in Up next" width="660" height="1434" fetchpriority="low">
+            </div>
+          </div>
+        </div>
+        <h3>iPhone</h3>
+        <p>Jump back into your queue with Home and Lock Screen widgets.</p>
+      </div>
+      <div class="device reveal" data-delay="1">
+        <div class="phone phone--android">
+          <div class="phone__frame">
+            <div class="phone__screen">
+              <img data-shot="queue-music" src="./assets/app/dark/queue-music.webp" alt="Music queue with In a Silent Way on deck and a grid of four albums in Up next" width="660" height="1434" fetchpriority="low">
+            </div>
+          </div>
+        </div>
+        <h3>Android</h3>
+        <p>Keep all five shelves close, from the next film to the album you just scored.</p>
+      </div>
+      <div class="device reveal" data-delay="2">
+        <div class="dev dev--pad" aria-hidden="true"></div>
+        <h3>iPad</h3>
+        <p>Browse adaptive grids and open details alongside your library.</p>
+      </div>
+      <div class="device reveal" data-delay="3">
+        <div class="dev dev--mac" aria-hidden="true"></div>
+        <h3>Mac</h3>
+        <p>Drag picks into a list in the sidebar or use the keyboard to find a title.</p>
+      </div>
     </div>
-    <p class="fineprint center">Everything syncs between your devices through iCloud. iPad and Mac frames show mural artwork, not full app screens.</p>
+    <p class="fineprint center">iCloud syncs your library across iPhone, iPad and Mac. The iPad and Mac previews show mural artwork.</p>
   </div>
 </section>
 
@@ -420,7 +571,7 @@
         <p class="plan__price">$0</p>
         <p class="plan__note">Forever, not a trial.</p>
         <ul class="checks checks--sm">
-          <li>Five shelves, unlimited items</li><li>Mural, queue, library and lists</li><li>Spin for every shelf</li><li>Scores, notes and the feed</li><li>Imports from Letterboxd, Goodreads, Discogs, Last.fm, RYM, CSV or Notes</li><li>Apple Music playback</li><li>iCloud sync across devices</li>
+          <li>Five shelves, unlimited items</li><li>Mural, queue, library and lists</li><li>Spin for every shelf</li><li>Scores, notes and the feed</li><li>Imports from Letterboxd, Goodreads, Discogs, Last.fm, RYM, CSV or Notes</li><li>Apple Music playback</li><li>iCloud sync across Apple devices</li>
         </ul>
       </div>
       <div class="plan plan--pick reveal" data-delay="1">
@@ -441,7 +592,7 @@
         </ul>
       </div>
     </div>
-    <p class="fineprint center">Prices in USD. Subscriptions are billed through your Apple Account.</p>
+    <p class="fineprint center">Prices in USD. App Store subscriptions are billed through your Apple Account.</p>
   </div>
 </section>
 
@@ -453,8 +604,8 @@
       <h2 id="faq-title">Questions, answered.</h2>
     </div>
     <div class="faq">
-      <details class="reveal"><summary>Where can I download Culture Stack?</summary><p>Now. Culture Stack is available on the <a href="https://apps.apple.com/app/id6764145502">App Store</a> for iPhone, iPad and Mac, and on <a href="https://play.google.com/store/apps/details?id=com.noahcorse.culturestack">Google Play</a> for Android. It's free, and Pro is optional.</p></details>
-      <details class="reveal"><summary>Do I need an account?</summary><p>No. Your library works without signing in and syncs through your own iCloud. You only sign in with Apple if you want the social features.</p></details>
+      <details class="reveal"><summary>Where can I download Culture Stack?</summary><p>Culture Stack is available on the <a href="https://apps.apple.com/app/id6764145502">App Store</a> for iPhone, iPad and Mac, and on <a href="https://play.google.com/store/apps/details?id=com.noahcorse.culturestack">Google Play</a> for Android. It's free, and Pro is optional.</p></details>
+      <details class="reveal"><summary>Do I need an account?</summary><p>No. Your library works without signing in. On Apple devices, it syncs through your own iCloud account. Sign in to use the social features.</p></details>
       <details class="reveal"><summary>What is the Mural?</summary><p>It's the drifting wall of cover art at the top of each queue, built from the items on that shelf. It stays still if you turn on Reduce Motion or Low Power Mode.</p></details>
       <details class="reveal"><summary>Where does the cover art and metadata come from?</summary><p>Public catalogues, including the Apple iTunes Search API, MusicBrainz, Open Library, TVmaze and TMDB, plus game databases. You can edit any field yourself.</p></details>
       <details class="reveal"><summary>Can I import my existing lists?</summary><p>Yes, for free. Bring in a Letterboxd, Goodreads, Discogs, Last.fm or RYM export, a CSV, or a list pasted from Notes.</p></details>
@@ -466,20 +617,16 @@
 
 <!-- ============ CTA ============ -->
 <section class="cta-sec" aria-labelledby="cta-title">
-  <div class="cta-mural" aria-hidden="true">
-    <div class="mrow" data-row="row-books-1" data-dir="1" data-speed="80"></div>
-    <div class="mrow" data-row="row-tv-0" data-dir="-1" data-speed="70"></div>
-    <div class="mrow" data-row="row-music-2" data-dir="1" data-speed="90"></div>
-  </div>
+  <div class="cta-mural" aria-hidden="true"></div>
   <div class="wrap wrap--narrow cta-inner reveal">
     <img src="./assets/icon.png" alt="" width="84" height="84" class="cta-icon">
     <h2 id="cta-title">Stop losing the recommendation.</h2>
     <p class="lede">Culture Stack is free on the App Store and Google Play.</p>
     <div class="cta-badges">
-      <a class="appstore-badge appstore-badge--lg" href="https://apps.apple.com/app/id6764145502" aria-label="Download Culture Stack on the App Store">
+      <a class="appstore-badge" href="https://apps.apple.com/app/id6764145502" aria-label="Download Culture Stack on the App Store">
         <img src="./assets/app-store-badge.svg" alt="Download on the App Store" height="56">
       </a>
-      <a class="appstore-badge appstore-badge--lg" href="https://play.google.com/store/apps/details?id=com.noahcorse.culturestack" aria-label="Get Culture Stack on Google Play">
+      <a class="appstore-badge" href="https://play.google.com/store/apps/details?id=com.noahcorse.culturestack" aria-label="Get Culture Stack on Google Play">
         <img src="./assets/google-play-badge.svg" alt="Get it on Google Play" height="56">
       </a>
     </div>
