@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="./site.css">
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Culture Stack","operatingSystem":"iOS, iPadOS, macOS","applicationCategory":"EntertainmentApplication","publisher":{"@type":"Organization","name":"Persue Apps LLC"},"offers":[{"@type":"Offer","price":"0","priceCurrency":"USD"}]}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Culture Stack","operatingSystem":"iOS, iPadOS, macOS, Android","applicationCategory":"EntertainmentApplication","publisher":{"@type":"Organization","name":"Persue Apps LLC"},"offers":[{"@type":"Offer","price":"0","priceCurrency":"USD"}]}
 </script>
 </head>
 <body>
@@ -65,13 +65,16 @@
 
   <div class="wrap hero__grid">
     <div class="hero__copy">
-      <p class="pill reveal"><span class="dot"></span> Now on the App Store · iPhone &amp; iPad</p>
+      <p class="pill reveal"><span class="dot"></span> Now on the App Store &amp; Google Play · iOS, Mac &amp; Android</p>
       <h1 id="hero-title" class="reveal" data-delay="1">Everything you<br>mean to get&nbsp;to.</h1>
       <p class="lede reveal" data-delay="2">The album a friend swore by. The game still in its shrinkwrap. The novel three people have recommended.
         Culture Stack keeps music, games, books, film and TV in one beautiful queue, then helps you pick what's next.</p>
       <div class="cta-row reveal" data-delay="3">
         <a class="appstore-badge" href="https://apps.apple.com/app/id6764145502" aria-label="Download Culture Stack on the App Store">
       <img src="./assets/app-store-badge.svg" alt="Download on the App Store" height="56">
+    </a>
+        <a class="appstore-badge" href="https://play.google.com/store/apps/details?id=com.noahcorse.culturestack" aria-label="Get Culture Stack on Google Play">
+      <img src="./assets/google-play-badge.svg" alt="Get it on Google Play" height="56">
     </a>
         <a class="btn btn--ghost" href="#mural">See what's new</a>
       </div>
@@ -450,7 +453,7 @@
       <h2 id="faq-title">Questions, answered.</h2>
     </div>
     <div class="faq">
-      <details class="reveal"><summary>Where can I download Culture Stack?</summary><p>Now. Culture Stack is on the App Store for iPhone and iPad: <a href="https://apps.apple.com/app/id6764145502">download it here</a>. It's free, and Pro is optional.</p></details>
+      <details class="reveal"><summary>Where can I download Culture Stack?</summary><p>Now. Culture Stack is available on the <a href="https://apps.apple.com/app/id6764145502">App Store</a> for iPhone, iPad and Mac, and on <a href="https://play.google.com/store/apps/details?id=com.noahcorse.culturestack">Google Play</a> for Android. It's free, and Pro is optional.</p></details>
       <details class="reveal"><summary>Do I need an account?</summary><p>No. Your library works without signing in and syncs through your own iCloud. You only sign in with Apple if you want the social features.</p></details>
       <details class="reveal"><summary>What is the Mural?</summary><p>It's the drifting wall of cover art at the top of each queue, built from the items on that shelf. It stays still if you turn on Reduce Motion or Low Power Mode.</p></details>
       <details class="reveal"><summary>Where does the cover art and metadata come from?</summary><p>Public catalogues, including the Apple iTunes Search API, MusicBrainz, Open Library, TVmaze and TMDB, plus game databases. You can edit any field yourself.</p></details>
@@ -471,10 +474,15 @@
   <div class="wrap wrap--narrow cta-inner reveal">
     <img src="./assets/icon.png" alt="" width="84" height="84" class="cta-icon">
     <h2 id="cta-title">Stop losing the recommendation.</h2>
-    <p class="lede">Culture Stack is free on the App Store for iPhone and iPad.</p>
-    <a class="appstore-badge appstore-badge--lg" href="https://apps.apple.com/app/id6764145502" aria-label="Download Culture Stack on the App Store">
-      <img src="./assets/app-store-badge.svg" alt="Download on the App Store" height="56">
-    </a>
+    <p class="lede">Culture Stack is free on the App Store and Google Play.</p>
+    <div class="cta-badges">
+      <a class="appstore-badge appstore-badge--lg" href="https://apps.apple.com/app/id6764145502" aria-label="Download Culture Stack on the App Store">
+        <img src="./assets/app-store-badge.svg" alt="Download on the App Store" height="56">
+      </a>
+      <a class="appstore-badge appstore-badge--lg" href="https://play.google.com/store/apps/details?id=com.noahcorse.culturestack" aria-label="Get Culture Stack on Google Play">
+        <img src="./assets/google-play-badge.svg" alt="Get it on Google Play" height="56">
+      </a>
+    </div>
   </div>
 </section>
 
@@ -493,7 +501,7 @@
       <a href="mailto:ncorse@icloud.com">ncorse@icloud.com</a>
     </nav>
   </div>
-  <p class="wrap foot__credit">Cover art shown is from real Culture Stack libraries and belongs to its respective owners. Apple, the Apple logo, iPhone, iPad and Mac are trademarks of Apple Inc. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+  <p class="wrap foot__credit">Cover art shown is from real Culture Stack libraries and belongs to its respective owners. Apple, the Apple logo, iPhone, iPad and Mac are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
 </footer>
 
 <script src="./site.js" defer></script>

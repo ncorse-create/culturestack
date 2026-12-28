@@ -327,5 +327,6 @@ section{position:relative;padding:clamp(80px,11vw,140px) 0}
 .appstore-badge{display:inline-block;line-height:0;border-radius:10px;transition:transform .25s var(--ease),box-shadow .25s}
 .appstore-badge img{display:block;height:56px;width:auto}
 .appstore-badge:hover{transform:translateY(-2px);box-shadow:0 14px 40px -12px rgba(255,255,255,.3)}
-.appstore-badge--lg{margin-top:34px}
+.cta-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:34px}
+.appstore-badge--lg{margin-top:0}
 .appstore-badge--lg img{height:62px}
