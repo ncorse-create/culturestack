@@ -8,7 +8,7 @@
   /* ---------- covers ---------- */
   const C = {
     music: [['c00'],['c01'],['c02'],['c03','The Thief Next to Jesus'],['c04','Ironman'],['c05'],['c06'],['c07','Nina Hagen Band'],['c08']],
-    games: [['c09'],['c10'],['c11','Mario Party'],['c12','Call of Duty: Advanced Warfare'],['c13','Castlevania Dominus Collection'],['c14','Super Bomberman R 2'],['c15','Wii Sports Resort'],['c16','Devil Survivor 2'],['c17','Senran Kagura'],['c18','Dirt 5']],
+    games: [['c09'],['c10'],['c11','Mario Party 7'],['c12','Call of Duty: Advanced Warfare'],['c13','Castlevania Dominus Collection'],['c14','Super Bomberman 2'],['c15','Wii Sports Resort'],['c16','Devil Survivor 2'],['c17','Senran Kagura'],['c18','Dirt 5']],
     books: [['c42','Dune'],['c43','The Hero of Ages'],['c44'],['c45','The Grace of Kings'],['c46'],['c47','The Sword of Kaigen'],['c48','The Two Towers']],
     film: [['c19','Gone with the Wind'],['c20','The Trial of the Chicago 7'],['c21','Galaxy Quest'],['c22','Munich'],['c23','Scarface']],
     tv: [['c24','Louie'],['c25','Pride and Prejudice'],['c26',"Foyle's War"],['c27','Assassination Classroom'],['c28','Africa'],['c29','The Muppet Show'],['c30','Whose Line Is It Anyway?'],['c31','Still Game'],['c32','El Chavo del Ocho'],['c33','Inside Job'],['c34','Hannibal'],['c35','Yeh Meri Family'],['c36','Long Way Round'],['c38','Fleabag'],['c39','Lonesome Dove'],['c40','Beavis and Butt-Head'],['c41','Castlevania: Nocturne']]
@@ -34,21 +34,23 @@
     if (event.relatedTarget && !download.contains(event.relatedTarget)) download.open = false;
   });
 
-  /* The capture name is independent of the selected preview theme. */
+  /* Keep the image description with the capture, including theme-specific titles. */
   const root = document.documentElement;
-  const screenshots = $$('img[data-shot]');
+  const screenshots = $$('img[data-shot]:not(#muralShot)');
   const descriptions = new Map(screenshots.map(img => [img.dataset.shot, img.alt]));
+  descriptions.set('mural-games', 'Games queue with Elden Ring on deck and Hades II, The Legend of Zelda and Hollow Knight under Now playing');
+  descriptions.set('mural-books', 'Books queue with James on deck and Middlemarch, Dune and The Brothers Karamazov under Now reading');
+  descriptions.set('light/mural-books', 'Books queue with The Dispossessed on deck and Pachinko in Up next');
+  descriptions.set('light/mural-film', 'Film queue with Chungking Express on deck and The Thing in Up next');
+  const description = (shot, theme) => descriptions.get(`${theme}/${shot}`) || descriptions.get(shot);
   const themeButtons = $$('.theme-switch [data-theme]');
   const shotPath = img => `${A}app/${root.dataset.appTheme}/${img.dataset.shot}.webp`;
-  const muralShot = $('#muralShot');
-  const muralPhone = muralShot.closest('.phone');
 
   async function showShot(img) {
     const path = shotPath(img);
     if (path === img.getAttribute('src')) return;
 
-    // Hold the previous image until the replacement is decoded. A later
-    // theme or shelf selection takes precedence over any pending request.
+    // These fixed examples only change theme, never shelf.
     const next = new Image();
     next.src = path;
     try { await next.decode(); } catch { return; }
@@ -59,19 +61,7 @@
     img.getAnimations().forEach(animation => animation.cancel());
     screen.style.removeProperty('background-image');
     img.src = path;
-    img.alt = descriptions.get(img.dataset.shot);
-
-    // Keep the lower corners clear of album titles in the Music examples.
-    // When the hardware changes, never fade an iPhone island into a punch hole.
-    if (img === muralShot) {
-      const android = ['queue-music', 'library-music'].includes(img.dataset.shot);
-      if (muralPhone.classList.contains('phone--android') !== android) {
-        muralPhone.classList.toggle('phone--android', android);
-        muralPhone.classList.toggle('phone--iphone', !android);
-        if (!reducedMotion.matches) muralPhone.animate({ opacity: [0.4, 1] }, { duration: 260 });
-        return;
-      }
-    }
+    img.alt = description(img.dataset.shot, root.dataset.appTheme);
     if (reducedMotion.matches || !previous) return;
     screen.style.backgroundImage = `url("${previous}")`;
     const fade = img.animate({ opacity: [0, 1] }, { duration: 300, easing: 'ease-in-out' });
@@ -83,6 +73,7 @@
     root.dataset.appTheme = theme;
     themeButtons.forEach(button => button.setAttribute('aria-pressed', button.dataset.theme === theme));
     screenshots.forEach(showShot);
+    showMuralShot();
   }
   themeButtons.forEach(button => button.addEventListener('click', () => selectTheme(button.dataset.theme)));
 
@@ -142,34 +133,62 @@
   buildMural($('.dev--pad'), Array(4).fill('tv'), 5);
   buildMural($('.dev--mac'), Array(4).fill('games'), 5);
 
-  /* The wall always uses its own shelf. Games and Books have no dedicated
-     capture, so name the example screen beside the preview. */
+  /* The tab, queue capture and all five rows share the same shelf key. */
   const shelves = {
     music: {
-      shot: 'mural-music', title: 'Your albums, in motion.',
+      title: 'Your albums, in motion.',
       text: 'See the records you’ve saved and press play on the one you’ve put on deck.'
     },
     games: {
-      shot: 'library-music', title: 'What will you play next?',
-      text: 'Browse the box art for the games in your backlog, from your latest find to that one you still haven’t started.',
-      preview: 'Music library'
+      title: 'What will you play next?',
+      text: 'Browse the box art for the games in your backlog, from your latest find to that one you still haven’t started.'
     },
     books: {
-      shot: 'queue-music', title: 'A glimpse of your reading pile.',
-      text: 'Flip through the covers on your shelf and put the book you want to open next on deck.',
-      preview: 'Music queue'
+      title: 'A glimpse of your reading pile.',
+      text: 'Flip through the covers on your shelf and put the book you want to open next on deck.'
     },
     film: {
-      shot: 'mural-film', title: 'Your own cinema marquee.',
+      title: 'Your own cinema marquee.',
       text: 'Put a film on deck and let the posters from the rest of your watchlist drift behind it.'
     },
     tv: {
-      shot: 'mural-tv', title: 'Right where you left off.',
+      title: 'Right where you left off.',
       text: 'Find the shows you’ve started just below the mural, with the next season and episode ready for you.'
     }
   };
   const wall = $('#muralWall');
   const mural = $('#mural');
+  const muralShot = $('#muralShot');
+  const retry = $('#muralRetry');
+  let request = 0;
+  async function showMuralShot() {
+    const shelf = wall.dataset.shelf;
+    const shot = `mural-${shelf}`;
+    // The light Games capture has no box art. Use the real dark queue until recaptured.
+    const theme = shelf === 'games' ? 'dark' : root.dataset.appTheme;
+    const path = `${A}app/${theme}/${shot}.webp`;
+    $('#muralPreview').textContent = theme === root.dataset.appTheme ? '' : 'Games preview shown in dark mode.';
+    if (muralShot.getAttribute('src') === path && muralShot.complete && muralShot.naturalWidth) return;
+
+    // Never leave a different shelf under the new tab, even on a slow connection.
+    const current = ++request;
+    retry.hidden = true;
+    muralShot.getAnimations().forEach(animation => animation.cancel());
+    muralShot.style.visibility = 'hidden';
+    muralShot.dataset.shot = shot;
+    muralShot.alt = description(shot, theme);
+    muralShot.src = path;
+    try {
+      await muralShot.decode();
+    } catch {
+      if (current === request) retry.hidden = false;
+      return;
+    }
+    if (current !== request) return;
+    muralShot.style.visibility = '';
+    if (!reducedMotion.matches) muralShot.animate({ opacity: [0, 1] }, { duration: 200 });
+  }
+  retry.addEventListener('click', showMuralShot);
   const mtabs = $$('.mural-tabs [role=tab]');
   const motionButton = $('.mural-motion');
   motionButton.addEventListener('click', () => {
@@ -180,7 +199,7 @@
 
   function selectShelf(shelf) {
     if (wall.dataset.shelf === shelf) return;
-    const { shot, title, text, preview } = shelves[shelf];
+    const { title, text } = shelves[shelf];
     const active = mtabs.find(tab => tab.dataset.shelf === shelf);
     selectTab(mtabs, active);
     mural.style.setProperty('--c', `var(--${shelf})`);
@@ -188,12 +207,11 @@
     $('#muralShelf').textContent = active.textContent;
     $('#muralHeading').textContent = title;
     $('#muralDescription').textContent = text;
-    $('#muralPreview').textContent = preview ? `Phone preview · ${preview}` : '';
-    muralShot.dataset.shot = shot;
-    showShot(muralShot);
-    buildMural(wall, Array(5).fill(shelf));
-    if (wall.dataset.shelf && !reducedMotion.matches) wall.animate({ opacity: [0.25, 1] }, { duration: 440 });
+    const switching = !!wall.dataset.shelf;
     wall.dataset.shelf = shelf;
+    showMuralShot();
+    buildMural(wall, Array(5).fill(shelf));
+    if (switching && !reducedMotion.matches) wall.animate({ opacity: [0.25, 1] }, { duration: 440 });
   }
   mtabs.forEach(tab => tab.addEventListener('click', () => selectShelf(tab.dataset.shelf)));
   arrowKeys(mtabs);
